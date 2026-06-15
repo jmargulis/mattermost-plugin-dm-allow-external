@@ -1,0 +1,62 @@
+{
+    "id": "dm-allow-external",
+    "name": "DM Allowed via External",
+    "description": "This plugin serves to allow or deny direct messages based on an external endpoint.",
+    "homepage_url": "https://github.com/jmargulis/mattermost-plugin-dm-allow-external",
+    "support_url": "https://github.com/jmargulis/mattermost-plugin-dm-allow-external/issues",
+    "icon_path": "assets/icon.svg",
+    "min_server_version": "11.0.0",
+    "server": {
+        "executables": {
+            "linux-amd64": "server/dist/plugin-linux-amd64",
+            "linux-arm64": "server/dist/plugin-linux-arm64",
+            "darwin-amd64": "server/dist/plugin-darwin-amd64",
+            "darwin-arm64": "server/dist/plugin-darwin-arm64",
+            "windows-amd64": "server/dist/plugin-windows-amd64.exe"
+        }
+    },
+    "webapp": {
+        "bundle_path": "webapp/dist/main.js"
+    },
+    "settings_schema": {
+        "header": "",
+        "footer": "",
+        "settings": [
+            {
+                "key": "dm-allow-external-url",
+                "display_name": "External API URL",
+                "type": "text",
+                "help_text": "Enter the URL to determine if this user can DM another user.",
+                "default": "http://localhost/api/v1/dm-permission"
+            },
+            {
+                "key": "dm-allow-external-auth",
+                "display_name": "Use authetication token",
+                "type": "bool",
+                "help_text": "If set the plugin will leverage the provided token for authentication.",
+                "default": false
+            },
+            {
+                "key": "dm-allow-external-auth-token",
+                "display_name": "External API authentication token",
+                "type": "text",
+                "help_text": "Authorization: Bearer <your-token>",
+                "default": ""
+            },
+            {
+                "key": "dm-allow-external-failure",
+                "display_name": "Allow DMs if external API fails",
+                "type": "bool",
+                "help_text": "If set the plugin will allow DMs if the external API fails to respond.",
+                "default": false
+            },
+            {
+                "key": "dm-allow-external-message",
+                "display_name": "Rejection Message:",
+                "type": "text",
+                "help_text": "Enter the message to display to users who are denied a direct message.",
+                "default": "Direct messages to this user have been disabled by an administrator."
+            }
+        ]
+    }
+}
